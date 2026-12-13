@@ -174,6 +174,27 @@ section{padding:6rem 0;position:relative}
 [data-theme="dark"] .contact-card{background:linear-gradient(135deg,rgba(124,92,255,.16),rgba(0,212,255,.08))}
 [data-theme="dark"] .g-over{background:none}
 
+/* Client review */
+#reviews{background:linear-gradient(180deg,rgba(106,76,255,.06),transparent)}
+.review{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2.2rem 2.4rem 2rem;box-shadow:var(--shadow);overflow:hidden;transition:.4s}
+.review:hover{transform:translateY(-6px);box-shadow:0 24px 55px rgba(106,76,255,.2)}
+.review::before{content:"\201C";position:absolute;top:-30px;right:24px;font-family:'Space Grotesk',serif;font-size:11rem;line-height:1;color:rgba(106,76,255,.1);pointer-events:none}
+.rv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.stars{display:flex;align-items:center;gap:.15rem;color:#ff9d1c;font-size:1.35rem;line-height:1}
+.stars span{display:inline-block;opacity:0;transform:scale(.3) rotate(-30deg)}
+.review.in .stars span,.reveal.in .stars span{animation:starpop .5s forwards}
+.stars span:nth-child(2){animation-delay:.12s!important}.stars span:nth-child(3){animation-delay:.24s!important}.stars span:nth-child(4){animation-delay:.36s!important}.stars span:nth-child(5){animation-delay:.48s!important}
+@keyframes starpop{60%{transform:scale(1.35) rotate(8deg)}to{opacity:1;transform:none}}
+.stars b{margin-left:.6rem;font-size:1rem;color:var(--head);font-family:'Space Grotesk',sans-serif}
+.rv-job{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:var(--head);margin-top:.5rem}
+.rv-meta{color:var(--mut);font-size:.86rem}
+.rv-badge{background:var(--grad);color:#fff;font-weight:600;font-size:.8rem;border-radius:50px;padding:.35rem 1rem;white-space:nowrap}
+.review blockquote{position:relative;margin:0 0 1.4rem;font-size:1.06rem;line-height:1.85;color:var(--body);font-style:italic;border-left:4px solid var(--a1);padding-left:1.2rem}
+.rv-lbl{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:.6rem 0 .45rem;font-weight:600}
+.rv-tags .pill{font-size:.8rem;padding:.3rem .9rem;margin:0 .4rem .5rem 0}
+.pill.alt{background:rgba(10,159,209,.1);color:#0a7ea6}
+[data-theme="dark"] .pill.alt{background:rgba(0,212,255,.12);color:#6fe3ff}
+@media(max-width:575px){.review{padding:1.6rem 1.3rem}.review blockquote{font-size:.98rem}}
 /* Education */
 .edu .ic{font-size:2rem}
 
@@ -227,6 +248,7 @@ footer{padding:2rem 0;border-top:1px solid var(--line);text-align:center;color:v
         <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
         <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
         <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
         <li class="nav-item ms-lg-3 d-flex align-items-center"><button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme">&#9790;</button><a class="btn btn-grad btn-sm px-4" href="#contact">Hire me</a></li>
       </ul>
     </div>
@@ -279,7 +301,7 @@ footer{padding:2rem 0;border-top:1px solid var(--line);text-align:center;color:v
       <div class="col-lg-6">
         <div class="row g-3">
           <div class="col-6 reveal"><div class="glass stat"><h3><span class="count" data-to="5">0</span>+</h3><p>Years experience</p></div></div>
-          <div class="col-6 reveal"><div class="glass stat"><h3><span class="count" data-to="40">0</span>+</h3><p>Websites built or contributed to</p></div></div>
+          <div class="col-6 reveal"><div class="glass stat"><h3><span class="count" data-to="100">0</span>+</h3><p>Websites built or contributed to</p></div></div>
           <div class="col-6 reveal"><div class="glass stat"><h3><span class="count" data-to="4">0</span></h3><p>Companies</p></div></div>
           <div class="col-6 reveal"><div class="glass stat"><h3><span class="count" data-to="5">0</span></h3><p>Page builders mastered</p></div></div>
         </div>
@@ -409,6 +431,37 @@ footer{padding:2rem 0;border-top:1px solid var(--line);text-align:center;color:v
       <button data-f="site">Business &amp; Brand sites</button>
     </div>
     <div class="row g-4" id="gallery"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="sec-label">Kind words</span>
+      <h2 class="sec-title d-inline-block">What clients say</h2>
+    </div>
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-9 reveal">
+        <figure class="review">
+          <div class="rv-top">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><b>5.0</b></div>
+              <div class="rv-job">Carrd to WordPress Website Migration</div>
+              <div class="rv-meta">Client review on Upwork &middot; Jun 11 &ndash; Jul 1, 2025</div>
+            </div>
+            <span class="rv-badge">Upwork &middot; 5.0</span>
+          </div>
+          <blockquote>
+            &ldquo;Sutapa was a pleasure to work with. She not only completed the website migration from Carrd to WordPress within our tight 2-day timeline but also went above and beyond by offering ongoing support after delivery. Even after the main tasks were done, she remained responsive and cooperative through the quality assurance phase and helped resolve technical nuances promptly. I also appreciate her initiative in asking thoughtful questions and ensuring everything worked flawlessly before project close. Highly recommend for anyone looking for a reliable and resourceful web developer.&rdquo;
+          </blockquote>
+          <div class="rv-lbl">Endorsed by client</div>
+          <div class="rv-tags"><span class="pill">Collaborative</span><span class="pill">Clear Communicator</span><span class="pill">Reliable</span><span class="pill">Solution Oriented</span><span class="pill">Accountable for Outcomes</span></div>
+          <div class="rv-lbl">Skills for this job</div>
+          <div class="rv-tags"><span class="pill alt">WordPress Migration</span><span class="pill alt">Website Migration</span><span class="pill alt">WordPress Website</span><span class="pill alt">WordPress</span></div>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
